@@ -41,6 +41,7 @@ header h1{font-size:36px}header .big{font-size:20px;margin-top:4px}
 .dias b{display:block;font:600 25px Titulos,sans-serif}.dias [aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
 .tren{border-radius:12px;padding:14px 16px;margin:14px 0;color:#fff;background:var(--red)}.tren.noche{background:var(--night)}
 .tren a{color:#fff}.tren .big{font-size:25px}.tren dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 0}.tren dt{opacity:.9}.tren dd{margin:0}
+.ent{width:100%;border-collapse:collapse;margin:12px 0}.ent caption{text-align:left;font-weight:700;padding-bottom:4px}.ent td{border-top:1px solid var(--line);padding:8px 0;vertical-align:top}.ent td+td{text-align:right;white-space:nowrap;padding-left:14px;font-weight:700}
 .momento{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}.momento b{color:var(--redt)}
 .cama,.nota{background:var(--panel);border-radius:12px;padding:12px 16px;margin:14px 0}
 </style>
@@ -73,6 +74,7 @@ details{border-top:1px solid var(--line)}summary{min-height:52px;padding:12px 0;
 <h2>Presupuesto</h2><p class="soft">Por persona, desde Barajas hasta Barajas.</p><div class="dos" id="dos"></div><div id="barras"></div>
 <h3 style="margin-top:26px">Qué incluye el transporte urbano</h3><div id="transp" style="margin-top:8px"></div>
 <p class="soft">Del aeropuerto a Venecia solo se paga la ida, porque de allí se sale en tren. <b>A Barajas os llevan las familias</b>, así que no se cuenta.</p>
+<h3>Entradas imprescindibles</h3><div id="entradas"></div><p class="soft">Tarifa de estudiante de 2026, redondeada. Puede subir. Sale de «Visitas y capricho»; lo que sobra es para los free tours, con unos 8 € de propina cada uno, y para algún extra. Los opcionales están en Ciudades.</p>
 <h3>¿Y si queréis más días?</h3><p class="soft">Lo que sube el viaje por persona. Cifras orientativas.</p>
 <ul><li><b>Ciudad nueva:</b> un día más y unos 150 €. Para verla bien, dos días: unos 250 €.</li><li><b>Un día más en Praga o Budapest</b>, si ya está en la ruta: unos 100 €.</li><li><b>Un día más en Viena o Venecia:</b> unos 125 €.</li><li><b>Suiza:</b> va aparte, es bastante más cara.</li></ul>
 <p class="soft">Vale si volvéis desde Praga. Si cambia la ciudad de vuelta, hay que mirar el vuelo.</p>
@@ -117,8 +119,10 @@ const todo=()=>{
  $('tramos').innerHTML=V.tramos.map(([c,l])=>`<p style="margin-top:16px"><b style="color:var(--redt)">${c}</b></p>`+l.map(([t,d])=>`<div class="tr"><span>${t}</span><b>${d}</b></div>`).join('')).join('');
  $('listatrenes').innerHTML=V.trenes.map(tren).join('');
  $('perder').innerHTML=V.perder.map(p=>`<li>${p}</li>`).join('');
- $('listaciudades').innerHTML=V.ciudades.map((c,i)=>`<details ${i?'':'open'}><summary>${c.n}</summary><div><p><b>Imprescindible:</b> ${c.ver}</p><p><b>Gratis:</b> ${c.gratis}</p><p><b>Comer barato:</b> ${c.comer}</p><p><b>Moverse:</b> ${c.mover}</p>${c.ojo?`<p><b>Ojo:</b> ${c.ojo}</p>`:''}</div></details>`).join('');
+ $('listaciudades').innerHTML=V.ciudades.map((c,i)=>`<details ${i?'':'open'}><summary>${c.n}</summary><div><p><b>Imprescindible:</b> ${c.ver}</p><table class="ent"><caption>Entradas, por persona</caption>${c.entradas.map(e=>`<tr><td>${e[2]?`<b>${e[0]}</b>`:e[0]}</td><td>${e[1]}</td></tr>`).join('')}</table>${c.reserva?`<p><b>Reservad antes:</b> ${c.reserva}</p>`:''}<p><b>Gratis:</b> ${c.gratis}</p><p><b>Comer barato:</b> ${c.comer}</p><p><b>Moverse:</b> ${c.mover}</p>${c.ojo?`<p><b>Ojo:</b> ${c.ojo}</p>`:''}</div></details>`).join('');
  $('hu').hidden=!b;$('ft').hidden=!b;
+ const en=V.ciudades.flatMap(c=>c.entradas.filter(e=>e[2]).map(e=>[c.n+': '+e[0],e[1]]));
+ $('entradas').innerHTML=`<table class="ent">${en.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td></tr>`).join('')}<tr><td><b>Total</b></td><td>${en.reduce((a,e)=>a+(parseInt(e[1])||0),0)} €</td></tr></table>`;
  $('checks').innerHTML=VIAJE.listas.map(l=>`<h3 style="margin-top:20px">${l.t}</h3>`+l.c.filter(c=>!c[2]||c[2]===cual).map(([id,t])=>`<label class="ck"><input type="checkbox" id="c-${id}" ${mem.get('c-'+id)==='1'?'checked':''}><span>${t}</span></label>`).join('')).join('');
  $('dos').innerHTML=Object.entries(R).map(([k,x])=>`<div class="${k===cual?'on':''}">${k==='base'?'Sin Budapest':'Con Budapest'}<div class="big">${eur(x.total)}</div>${x.dias.length} días</div>`).join('');
  const mx=Math.max(...V.dinero.map(d=>d[1]));
