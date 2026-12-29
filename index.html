@@ -50,7 +50,9 @@ header h1{font-size:36px}header .big{font-size:20px;margin-top:4px}
 
 <section id="trenes" hidden><h2>Trenes</h2>
 <p id="pase"></p>
-<div id="listatrenes"></div>
+<p id="entren"></p><div id="listatrenes"></div>
+<style>.tr{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:9px 0}.tr b{flex:none}</style>
+<h3 style="margin-top:22px">Vuelos y trayectos en la ciudad</h3><p class="soft">Tiempos aproximados, sin contar esperas.</p><div id="tramos" style="margin-bottom:24px"></div>
 <h3>Antes de subir</h3>
 <ul><li>Activad en la app Rail Planner el día de viaje y añadid ese tren al pase.</li><li>Llevad a mano el código QR del pase, la reserva y el DNI. El revisor puede pedir los tres.</li><li>El nocturno gasta solo el día en que sale, si no hacéis transbordo después de medianoche.</li><li>Si hacéis alguna excursión en Italia, Italo no acepta el pase: usad Trenitalia.</li></ul>
 <h3 style="margin-top:20px">Si perdéis un tren</h3>
@@ -94,7 +96,7 @@ const hoy=new Date();hoy.setHours(0,0,0,0);
 const fecha=i=>new Date(2027,6,29+i),dif=Math.round((hoy-fecha(0))/864e5);
 const DS=['dom','lun','mar','mié','jue','vie','sáb'],largo=d=>d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
 let cual=mem.get('ruta')==='budapest'?'budapest':'base',V=R[cual],sel=dif>=0&&dif<V.dias.length?dif:0;
-const tren=t=>`<div class="tren ${t.noche?'noche':''}"><div class="big">${t.de} → ${t.a}</div><div>${t.fecha}${t.noche?' · tren nocturno':''}</div><dl><dt>Horario</dt><dd>${t.hora}</dd><dt>Salida</dt><dd>${t.sale}</dd><dt>Llegada</dt><dd>${t.llega}</dd><dt>Reserva</dt><dd>${t.reserva}</dd></dl>${t.nota?`<p>${t.nota}</p>`:''}</div>`;
+const tren=t=>`<div class="tren ${t.noche?'noche':''}"><div class="big">${t.de} → ${t.a}</div><div>${t.fecha}${t.noche?' · tren nocturno':''}</div><dl><dt>Duración</dt><dd><b>${t.dura}</b></dd><dt>Horario</dt><dd>${t.hora}</dd><dt>Salida</dt><dd>${t.sale}</dd><dt>Llegada</dt><dd>${t.llega}</dd><dt>Reserva</dt><dd>${t.reserva}</dd></dl>${t.nota?`<p>${t.nota}</p>`:''}</div>`;
 const pinta=()=>{
  $('dias').innerHTML=V.dias.map((d,i)=>`<button id="d${i}" aria-pressed="${i===sel}" aria-label="${largo(fecha(i))}, ${d.ciudad}">${DS[fecha(i).getDay()]}<b>${fecha(i).getDate()}</b></button>`).join('');
  const d=V.dias[sel];
@@ -106,7 +108,8 @@ const todo=()=>{
  $('cuenta').textContent=dif<0?V.fechas+(dif===-1?' · ¡Mañana!':` · faltan ${-dif} días`):dif<n?`Día ${dif+1} de ${n}: ${V.dias[dif].ciudad}`:'Viaje terminado';
  const m=$('mapa');[m.src,m.width,m.height,m.alt]=V.mapa;
  pinta();
- $('pase').textContent=V.pase;
+ $('pase').textContent=V.pase;$('entren').textContent=V.entren;
+ $('tramos').innerHTML=V.tramos.map(([c,l])=>`<p style="margin-top:16px"><b style="color:var(--redt)">${c}</b></p>`+l.map(([t,d])=>`<div class="tr"><span>${t}</span><b>${d}</b></div>`).join('')).join('');
  $('listatrenes').innerHTML=V.trenes.map(tren).join('');
  $('perder').innerHTML=V.perder.map(p=>`<li>${p}</li>`).join('');
  $('listaciudades').innerHTML=V.ciudades.map((c,i)=>`<details ${i?'':'open'}><summary>${c.n}</summary><div><p><b>Imprescindible:</b> ${c.ver}</p><p><b>Gratis:</b> ${c.gratis}</p><p><b>Comer barato:</b> ${c.comer}</p><p><b>Moverse:</b> ${c.mover}</p>${c.ojo?`<p><b>Ojo:</b> ${c.ojo}</p>`:''}</div></details>`).join('');
