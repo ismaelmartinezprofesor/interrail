@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía del Interrail</title>
+<meta name="claude:search" content="Guía de viaje para el móvil de un Interrail de 13 días por Roma, Florencia, Venecia, Viena, Budapest y Praga. Muestra el plan de cada día, los trenes, las ciudades, listas para marcar, el presupuesto y los teléfonos de emergencia. Fondo claro u oscuro con cabecera roja, mapa de la ruta y menú inferior, como una app de itinerario.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c92f2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Interrail">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Titulos;src:url(titulos.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141a21);--ink:light-dark(#17222e,#eef2f5);--soft:light-dark(#55616d,#aab6c1);--line:light-dark(#dcdfe2,#33404c);--panel:light-dark(#f3f1ea,#1e2731);--red:#c92f2a;--redt:light-dark(#b32520,#ff8d85);--night:#4c3391;--nightt:light-dark(#4c3391,#c0adff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.big{font-family:Titulos,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:32px;margin-bottom:12px}h3{font-size:23px}p{margin:6px 0}a{color:var(--redt)}
+main,.in{max-width:760px;margin:auto;padding-inline:16px}section{padding-block:24px}section[hidden]{display:none}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--nightt);outline-offset:2px}
+.soft{color:var(--soft)}small{font-size:14px}ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;padding-block:18px 16px}
+header h1{font-size:36px}header .big{font-size:22px;margin-top:4px}
+</style>
+<header><div class="in"><h1>Interrail 2027</h1><div class="big" id="cuenta">Del 29 de julio al 10 de agosto</div></div></header>
+<main>
+<style>
+.mapa{display:block;width:calc(100% + 32px);max-width:none;margin:-24px -16px 0;height:auto}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scroll-snap-type:x proximity}
+.dias button{flex:none;width:58px;min-height:62px;border:1px solid var(--line);border-radius:10px;background:var(--bg);line-height:1.15;scroll-snap-align:center;font-size:14px}
+.dias b{display:block;font:600 25px Titulos,sans-serif}.dias [aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.tren{border-radius:12px;padding:14px 16px;margin:14px 0;color:#fff;background:var(--red)}.tren.noche{background:var(--night)}
+.tren a{color:#fff}.tren .big{font-size:25px}.tren dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 0}.tren dt{opacity:.9}.tren dd{margin:0}
+.momento{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}.momento b{color:var(--redt)}
+.cama,.nota{background:var(--panel);border-radius:12px;padding:12px 16px;margin:14px 0}
+</style>
+<section id="plan"><img class="mapa" src="mapa.webp" width="1080" height="1070" alt="Mapa de la ruta: Roma, Florencia, Venecia, Viena, Budapest y Praga. Venecia a Viena y Budapest a Praga, en tren nocturno.">
+<div class="dias" id="dias" role="group" aria-label="Elegir día"></div><div id="dia" aria-live="polite"></div></section>
+
+<section id="trenes" hidden><h2>Trenes</h2>
+<p>El pase tiene 7 días de viaje y la ruta gasta 4: 31 de julio, 2, 5 y 7 de agosto. Quedan 3 para excursiones o imprevistos.</p>
+<div id="listatrenes"></div>
+<h3>Antes de subir</h3>
+<ul><li>Activad en la app Rail Planner el día de viaje y añadid ese tren al pase.</li><li>Llevad a mano el código QR del pase, la reserva y el DNI. El revisor puede pedir los tres.</li><li>El nocturno gasta solo el día en que sale, si no hacéis transbordo después de medianoche.</li><li>Italo no acepta el pase. En Italia, buscad siempre trenes de Trenitalia.</li></ul>
+<h3 style="margin-top:20px">Si perdéis un tren</h3>
+<ul><li><b>De día:</b> id a la taquilla y pedid reserva en el siguiente. El mismo día de pase sigue valiendo.</li><li><b>Venecia–Viena:</b> hay un directo por la mañana, a las 9:56, que llega a las 17:07. Gasta otro día de pase.</li><li><b>Budapest–Praga:</b> hay directos de día, de unas 7 horas. Gasta otro día de pase.</li></ul></section>
+
+<section id="ciudades" hidden><h2>Ciudades</h2><div id="listaciudades"></div>
+<h3>Cuatro palabras</h3><style>table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}td,th{text-align:left;padding:8px 6px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+details{border-top:1px solid var(--line)}summary{min-height:52px;padding:12px 0;cursor:pointer;font:600 25px/1.1 Titulos,sans-serif}details>div{padding-bottom:16px}</style>
+<table><tr><th>Idioma</th><th>Hola</th><th>Gracias</th><th>Ayuda</th></tr><tr><td>Italiano</td><td>Ciao</td><td>Grazie</td><td>Aiuto</td></tr><tr><td>Alemán</td><td>Hallo</td><td>Danke</td><td>Hilfe</td></tr><tr><td>Húngaro</td><td>Szia</td><td>Köszönöm</td><td>Segítség</td></tr><tr><td>Checo</td><td>Ahoj</td><td>Děkuji</td><td>Pomoc</td></tr></table></section>
+
+<section id="listas" hidden><style>
+.ck{display:flex;gap:12px;align-items:center;min-height:46px;border-top:1px solid var(--line);padding:6px 0}.ck input{width:24px;height:24px;flex:none;accent-color:var(--red)}.ck input:checked+span{text-decoration:line-through;color:var(--soft)}
+.bar{display:grid;grid-template-columns:128px minmax(0,1fr) 58px;gap:10px;align-items:center;padding:5px 0}.bar i{display:block;height:16px;background:var(--red);border-radius:3px}.bar b{text-align:right}</style>
+<h2>Listas y dinero</h2><p class="soft">Lo que marques se guarda solo en este móvil.</p><div id="checks"></div>
+<h3 style="margin-top:26px">Unos 1.400 € por persona</h3><div id="dinero"></div>
+<p>En ruta, contad con unos <b>30 € al día</b> para comida, transporte y visitas. Son estimaciones: no incluyen salidas nocturnas.</p>
+<p>Para las cuentas del grupo, usad Tricount o una app parecida. En Hungría se paga en forintos y en Chequia en coronas: pagad con tarjeta en moneda local y evitad las casas de cambio de la calle.</p></section>
+
+<section id="ayuda" hidden><style>.tel{display:block;background:var(--red);color:#fff;border-radius:12px;padding:16px;text-decoration:none;margin:12px 0}.tel .big{font-size:46px}.con{border-top:1px solid var(--line);padding:12px 0}.con a{font:600 24px Titulos,sans-serif}</style>
+<h2>Ayuda</h2><a class="tel" href="tel:112"><span class="big">112</span><br>Emergencias en los cuatro países. Es gratis.</a>
+<h3>Emergencia consular española</h3><p class="soft">Para casos graves: accidente, robo de documentación, detención o desaparición.</p><div id="consul"></div>
+<h3 style="margin-top:20px">Si os roban o perdéis el DNI</h3><ol><li>Denunciadlo en la comisaría más cercana y guardad la copia.</li><li>Llamad al consulado. Puede emitir un salvoconducto para volver.</li><li>Llevad la denuncia, una foto y la copia digital del DNI.</li></ol>
+<h3>Si alguien enferma</h3><ul><li>Con la Tarjeta Sanitaria Europea os atienden en la sanidad pública como a los residentes.</li><li>No cubre la sanidad privada ni la repatriación: para eso hace falta un seguro de viaje.</li></ul>
+<h3>Normas del grupo</h3><ul><li>Nadie vuelve solo de noche.</li><li>Si os separáis sin batería, volved al último punto de encuentro acordado.</li><li>En estaciones, metro y nocturnos: móvil, dinero y DNI encima, nunca en la mochila grande.</li><li>Un mensaje a casa al llegar a cada ciudad.</li></ul>
+<div class="nota"><b>Contacto en casa</b><br>Nombre y teléfono: ______________________<br><b>Seguro de viaje</b><br>Teléfono y póliza: ______________________<br><small class="soft">Por seguridad, apuntadlo en el móvil o en papel, no aquí.</small></div>
+<p class="soft"><small>Datos revisados el 29 de diciembre de 2026. Hay que confirmar horarios y precios antes de salir.</small></p></section>
+</main>
+<style>nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}nav button{border:0;background:none;min-height:60px;font-size:13px;padding:4px 0}nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav [aria-current]{color:var(--redt);font-weight:700}</style>
+<nav aria-label="Secciones" id="nav"></nav>
+<script src="viaje.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),V=VIAJE,mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const hoy=new Date();hoy.setHours(0,0,0,0);
+const fecha=i=>new Date(2027,6,29+i),dif=Math.round((hoy-fecha(0))/864e5),n=V.dias.length;
+const DS=['dom','lun','mar','mié','jue','vie','sáb'],largo=d=>d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+if(dif<0)$('cuenta').textContent=dif===-1?'¡Mañana salimos!':`Faltan ${-dif} días para salir`;
+else if(dif<n)$('cuenta').textContent=`Día ${dif+1} de ${n}: ${V.dias[dif].ciudad}`;
+else $('cuenta').textContent='Viaje terminado';
+const tren=t=>`<div class="tren ${t.noche?'noche':''}"><div class="big">${t.de} → ${t.a}</div><div>${t.fecha}${t.noche?' · tren nocturno':''}</div><dl><dt>Horario</dt><dd>${t.hora}</dd><dt>Salida</dt><dd>${t.sale}</dd><dt>Llegada</dt><dd>${t.llega}</dd><dt>Reserva</dt><dd>${t.reserva}</dd></dl>${t.nota?`<p>${t.nota}</p>`:''}</div>`;
+let sel=dif>=0&&dif<n?dif:0;
+const pinta=()=>{
+ $('dias').innerHTML=V.dias.map((d,i)=>`<button id="d${i}" aria-pressed="${i===sel}" aria-label="${largo(fecha(i))}, ${d.ciudad}">${DS[fecha(i).getDay()]}<b>${fecha(i).getDate()}</b></button>`).join('');
+ const d=V.dias[sel];
+ $('dia').innerHTML=`<h2 style="margin-bottom:2px">${d.ciudad}</h2><p class="soft">${largo(fecha(sel))}</p>`+(d.tren||[]).map(i=>tren(V.trenes[i])).join('')+d.plan.map(p=>`<div class="momento"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')+(d.ojo?`<div class="nota"><b>Ojo:</b> ${d.ojo}</div>`:'')+`<div class="cama"><b>Dormir:</b> ${d.cama}</div>`;
+};
+pinta();
+$('dias').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.id.slice(1);const x=$('dias').scrollLeft;pinta();$('dias').scrollLeft=x;$('d'+sel).focus({preventScroll:true})});
+$('listatrenes').innerHTML=V.trenes.map(tren).join('');
+$('listaciudades').innerHTML=V.ciudades.map((c,i)=>`<details ${i?'':'open'}><summary>${c.n}</summary><div><p><b>Imprescindible:</b> ${c.ver}</p><p><b>Gratis:</b> ${c.gratis}</p><p><b>Comer barato:</b> ${c.comer}</p><p><b>Moverse:</b> ${c.mover}</p>${c.ojo?`<p><b>Ojo:</b> ${c.ojo}</p>`:''}</div></details>`).join('');
+$('checks').innerHTML=V.listas.map((l,i)=>`<h3 style="margin-top:20px">${l.t}</h3>`+l.c.map(([id,t])=>`<label class="ck"><input type="checkbox" id="c-${id}" ${mem.get('c-'+id)==='1'?'checked':''}><span>${t}</span></label>`).join('')).join('');
+$('checks').addEventListener('change',e=>mem.set(e.target.id,e.target.checked?'1':'0'));
+const mx=Math.max(...V.dinero.map(d=>d[1]));
+$('dinero').innerHTML=V.dinero.map(([t,v])=>`<div class="bar"><span>${t}</span><i style="width:${v/mx*100}%"></i><b>${v} €</b></div>`).join('');
+$('consul').innerHTML=V.consulados.map(c=>`<div class="con"><b>${c[0]}</b><br><a href="tel:${c[1].replace(/ /g,'')}">${c[1]}</a><br><small class="soft">${c[2]}</small></div>`).join('');
+const T=[['plan','Plan','<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>'],['trenes','Trenes','<path d="M6 4h12v12H6zM6 11h12M8 20l2-4M16 20l-2-4"/>'],['ciudades','Ciudades','<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>'],['listas','Listas','<path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/>'],['ayuda','Ayuda','<path d="M12 4v16M4 12h16"/>']];
+$('nav').innerHTML=T.map(t=>`<button data-v="${t[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join('');
+const ver=()=>{let v=location.hash.slice(1);if(!T.some(t=>t[0]===v))v='plan';T.forEach(t=>$(t[0]).hidden=t[0]!==v);document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v});
+addEventListener('hashchange',ver);ver();
+if(sel){const b=$('d'+sel);$('dias').scrollLeft=b.offsetLeft-120}
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
